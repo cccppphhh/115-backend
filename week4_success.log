@@ -1,0 +1,13 @@
+Offline verification: model and HTTP network responses were mocked. Local file access was real.
+task=請用 http_get 抓取 https://example.com，並用 read_file 讀取 sample.txt。收到兩個工具結果後，用中文摘要 HTTP 狀態碼和檔案內容。
+step=1 model_request messages_sent=1
+model_status=200
+step=1 type=tool_call calls=2
+tool=http_get tool_result={"role": "tool", "tool_call_id": "mock-http_get", "content": "{\"ok\": true, \"data\": {\"status_code\": 200, \"body_summary\": \"<title>Example Domain</title>\"}, \"error\": null}"}
+tool=read_file tool_result={"role": "tool", "tool_call_id": "mock-read_file", "content": "{\"ok\": true, \"data\": {\"path\": \"sample.txt\", \"text\": \"Week 4 tool demo\\nThis local file was read successfully.\\n\"}, \"error\": null}"}
+messages=1->4
+step=2 model_request messages_sent=4
+model_status=200
+step=2 type=final messages=4->5
+reply=HTTP 200. read_file returned the Week 4 tool demo text.
+stop=no_tool_calls
