@@ -1,0 +1,2 @@
+Week 6 CLI agent demo
+This local course file is available through read_file.
